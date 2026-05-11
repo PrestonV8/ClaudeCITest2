@@ -5,15 +5,14 @@ sentence statistics, and basic sentiment indicators.
 """
 
 import re
-import math
 from collections import Counter
 from dataclasses import dataclass, field
-from typing import List, Dict, Tuple
-
+from typing import List, Tuple
 
 # ---------------------------------------------------------------------------
 # Data classes
 # ---------------------------------------------------------------------------
+
 
 @dataclass
 class TextStats:
@@ -24,12 +23,12 @@ class TextStats:
     paragraph_count: int = 0
     unique_words: int = 0
     avg_word_length: float = 0.0
-    avg_sentence_length: float = 0.0   # words per sentence
+    avg_sentence_length: float = 0.0  # words per sentence
     syllable_count: int = 0
     flesch_reading_ease: float = 0.0
     flesch_kincaid_grade: float = 0.0
     top_words: List[Tuple[str, int]] = field(default_factory=list)
-    sentiment_score: float = 0.0       # -1.0 (negative) to +1.0 (positive)
+    sentiment_score: float = 0.0  # -1.0 (negative) to +1.0 (positive)
     sentiment_label: str = "neutral"
 
 
@@ -38,24 +37,104 @@ class TextStats:
 # ---------------------------------------------------------------------------
 
 POSITIVE_WORDS = {
-    "good", "great", "excellent", "amazing", "wonderful", "fantastic",
-    "happy", "joy", "love", "best", "brilliant", "awesome", "outstanding",
-    "superb", "perfect", "nice", "positive", "success", "win", "beautiful",
+    "good",
+    "great",
+    "excellent",
+    "amazing",
+    "wonderful",
+    "fantastic",
+    "happy",
+    "joy",
+    "love",
+    "best",
+    "brilliant",
+    "awesome",
+    "outstanding",
+    "superb",
+    "perfect",
+    "nice",
+    "positive",
+    "success",
+    "win",
+    "beautiful",
 }
 
 NEGATIVE_WORDS = {
-    "bad", "terrible", "horrible", "awful", "worst", "hate", "sad",
-    "failure", "poor", "negative", "ugly", "broken", "wrong", "fail",
-    "disaster", "problem", "issue", "error", "bug", "crash",
+    "bad",
+    "terrible",
+    "horrible",
+    "awful",
+    "worst",
+    "hate",
+    "sad",
+    "failure",
+    "poor",
+    "negative",
+    "ugly",
+    "broken",
+    "wrong",
+    "fail",
+    "disaster",
+    "problem",
+    "issue",
+    "error",
+    "bug",
+    "crash",
 }
 
 STOP_WORDS = {
-    "a", "an", "the", "and", "or", "but", "in", "on", "at", "to",
-    "for", "of", "with", "by", "from", "is", "it", "its", "was",
-    "are", "were", "be", "been", "being", "have", "has", "had",
-    "do", "does", "did", "will", "would", "could", "should", "may",
-    "might", "shall", "this", "that", "these", "those", "i", "you",
-    "he", "she", "we", "they", "me", "him", "her", "us", "them",
+    "a",
+    "an",
+    "the",
+    "and",
+    "or",
+    "but",
+    "in",
+    "on",
+    "at",
+    "to",
+    "for",
+    "of",
+    "with",
+    "by",
+    "from",
+    "is",
+    "it",
+    "its",
+    "was",
+    "are",
+    "were",
+    "be",
+    "been",
+    "being",
+    "have",
+    "has",
+    "had",
+    "do",
+    "does",
+    "did",
+    "will",
+    "would",
+    "could",
+    "should",
+    "may",
+    "might",
+    "shall",
+    "this",
+    "that",
+    "these",
+    "those",
+    "i",
+    "you",
+    "he",
+    "she",
+    "we",
+    "they",
+    "me",
+    "him",
+    "her",
+    "us",
+    "them",
 }
 
 
@@ -107,6 +186,7 @@ def split_paragraphs(text: str) -> List[str]:
 # ---------------------------------------------------------------------------
 # Core analyser
 # ---------------------------------------------------------------------------
+
 
 class TextAnalyzer:
     """Analyse a piece of text and return a TextStats summary."""
@@ -226,6 +306,7 @@ class TextAnalyzer:
 # Report formatter
 # ---------------------------------------------------------------------------
 
+
 class ReportFormatter:
     """Turn a TextStats object into a human-readable report string."""
 
@@ -256,7 +337,8 @@ class ReportFormatter:
             f"  Flesch-Kincaid Grade : {stats.flesch_kincaid_grade:.1f}",
             "",
             "── Sentiment ─────────────────────────────────────",
-            f"  Score                : {stats.sentiment_score:+.4f}  ({stats.sentiment_label})",
+            f"  Score                : {stats.sentiment_score:+.4f}"
+            f"  ({stats.sentiment_label})",
             "",
             "── Top Words ─────────────────────────────────────",
         ]

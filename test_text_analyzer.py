@@ -14,10 +14,10 @@ from text_anayzer import (
     split_paragraphs,
 )
 
-
 # ---------------------------------------------------------------------------
 # count_syllables
 # ---------------------------------------------------------------------------
+
 
 class TestCountSyllables:
     def test_single_vowel(self):
@@ -48,6 +48,7 @@ class TestCountSyllables:
 # tokenize_words
 # ---------------------------------------------------------------------------
 
+
 class TestTokenizeWords:
     def test_basic(self):
         assert tokenize_words("Hello, World!") == ["hello", "world"]
@@ -72,6 +73,7 @@ class TestTokenizeWords:
 # ---------------------------------------------------------------------------
 # split_sentences
 # ---------------------------------------------------------------------------
+
 
 class TestSplitSentences:
     def test_period(self):
@@ -98,6 +100,7 @@ class TestSplitSentences:
 # ---------------------------------------------------------------------------
 # split_paragraphs
 # ---------------------------------------------------------------------------
+
 
 class TestSplitParagraphs:
     def test_two_paragraphs(self):
@@ -186,6 +189,7 @@ class TestTextAnalyzerAnalyze:
 # TextAnalyzer.analyze — sentiment direction
 # ---------------------------------------------------------------------------
 
+
 class TestSentiment:
     def setup_method(self):
         self.analyzer = TextAnalyzer()
@@ -214,6 +218,7 @@ class TestSentiment:
 # TextAnalyzer.analyze — error handling
 # ---------------------------------------------------------------------------
 
+
 class TestAnalyzeErrors:
     def setup_method(self):
         self.analyzer = TextAnalyzer()
@@ -238,6 +243,7 @@ class TestAnalyzeErrors:
 # ---------------------------------------------------------------------------
 # ReportFormatter
 # ---------------------------------------------------------------------------
+
 
 class TestReportFormatter:
     def setup_method(self):
