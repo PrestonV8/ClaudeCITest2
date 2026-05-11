@@ -27,5 +27,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r Requirements.txt
 
+      - name: Lint (flake8)
+        run: flake8 . --max-line-length=88 --extend-ignore=E203
+
+      - name: Format check (black)
+        run: black --check .
+
       - name: Run tests
         run: pytest --tb=short -v
